@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Segurança: `Microsoft.Bcl.Cryptography` fixado em 10.0.16 (entrava como 10.0.2 pelo `Microsoft.IdentityModel.Tokens`; falha GHSA-jhxf-6qff-p2jg / CVE-2026-128145, negação de serviço com JSON/CBOR).
+- `Microsoft.AspNetCore.Authentication.OpenIdConnect` e `JwtBearer` 10.0.16, `Microsoft.IdentityModel.Protocols.OpenIdConnect` 8.25.0. Sem mudança de API; compatível com a 1.2.0.
+
 ## 1.2.0
 - **Login recente para ações sensíveis** (a BTS passou a emitir `auth_time` e `amr` em 10/11/2026).
 - `Bts.Login.AspNetCore`: política `ExigirLoginRecenteBts(limite, exigirSenha)` — no site leva a pessoa para a BTS com `max_age` (e `prompt=login` quando exige a senha) e volta para a mesma página; na API responde `401` com `WWW-Authenticate: Bearer error="insufficient_user_authentication", max_age=...` (RFC 9470). Atalhos `User.AutenticadoEmBts()`, `FormasDeEntrarBts()`, `EntrouComSenhaBts()`, `LoginRecenteBts()`; claims `BtsClaims.AutenticadoEm`/`FormasDeEntrar` e `BtsFormasDeEntrar`. `/entrar/bts` aceita `&senha=1` e `&max_age=N`.
