@@ -13,6 +13,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <!-- Referência direta só para fixar a versão corrigida (ver Directory.Packages.props) -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Bts.Login.AspNetCore.Testes" />
